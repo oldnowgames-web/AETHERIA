@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>AETHERIA — RPG de Fantasia Isométrico</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" class="layer"></canvas>
+<canvas id="game" class="layer hidden"></canvas>
+
+<!-- BOOT -->
+<div id="boot" class="layer"><div data-px="AETHERIA" data-k="7" data-top="#ffffff" data-mid="#9ff0ff" data-bot="#2bb6e6"></div><p>Clique ou pressione qualquer tecla</p><small>🔊 Use fones para uma experiência melhor • Jogo salva automaticamente</small></div>
+
+<!-- TELA CHEIA OBRIGATÓRIA ANTES DA INTRO -->
+<div id="fsgate" class="layer hidden" style="z-index:150"><div class="card" style="text-align:center;max-width:460px">
+  <h2 style="margin:0 0 10px">Jogue em tela cheia</h2>
+  <p class="muted" style="margin:0 0 18px">Para a melhor experiência, a aventura começa em tela cheia.</p>
+  <button id="fsgo" class="btn big">Entrar em tela cheia</button>
+  <div id="fsnope" class="hidden" style="margin-top:14px">
+    <p id="fsmsg" class="muted" style="margin:0 0 10px"></p>
+    <button id="fsskip" class="btn ghost">Continuar em janela</button>
+  </div>
+</div></div>
+
+<!-- INTRO -->
+<div id="intro" class="layer hidden"><div id="intro-sub"></div><div id="intro-logo"><div data-px="AETHERIA" data-k="9" data-top="#ffffff" data-mid="#9ff0ff" data-bot="#2bb6e6"></div><div class="t-sub" data-px="O Despertar do Éter" data-k="3" data-top="#5fe3ff" data-mid="#2bb6e6" data-bot="#1b7fa8"></div></div><div id="intro-skip">Pressione qualquer tecla para pular</div></div>
+
+<!-- TÍTULO -->
+<div id="title" class="layer hidden">
+  <div class="t-logo"><div data-px="AETHERIA" data-k="8" data-top="#ffffff" data-mid="#9ff0ff" data-bot="#2bb6e6"></div><div class="t-sub" data-px="O Despertar do Éter" data-k="3" data-top="#5fe3ff" data-mid="#2bb6e6" data-bot="#1b7fa8"></div></div>
+  <div id="menu-list"></div>
+  <div class="t-foot">↑ ↓ / W S para navegar • Enter para confirmar • OldNow Games</div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div class="bars"><div class="avatar"><div class="lv"><span id="lvl">1</span><small>NÍVEL</small></div>
+    <div class="bars-r">
+      <div class="bar hp"><i id="hp-fill"></i><i id="sh-fill" style="width:0"></i><span id="hp-text"></span></div>
+      <div class="bar et"><i id="et-fill"></i><span id="et-text"></span></div>
+      <div class="bar xp"><i id="xp-fill"></i></div>
+    </div></div>
+    <div class="goldrow"><span id="gold">◈ 0</span><span id="pts-badge" class="hidden"></span></div></div>
+  <div id="tracker"></div>
+  <canvas id="mini" width="300" height="300"></canvas>
+  <div id="hud-btns"><button data-a="inv" title="Inventário (I)">🎒</button><button data-a="chr" title="Personagem (C)">⚔</button><button data-a="qst" title="Missões (M)">📜</button><button data-a="fs" title="Tela cheia">⛶</button><button data-a="pause" title="Pausa (Esc)">☰</button></div>
+  <div id="saveic">💾 Salvo</div>
+  <div id="bossbar" class="hidden"><div id="boss-name"></div><span id="boss-phase"></span><div class="bbar"><div id="boss-fill2"></div><div id="boss-fill"></div></div></div>
+  <div id="zone"><div id="zone-title"></div><div id="zone-sub"></div></div>
+  <div id="prompt"></div>
+  <div id="skillbar"></div>
+  <div id="toasts"></div>
+</div>
+<div id="hurt"></div>
+
+<!-- DIÁLOGO -->
+<div id="dialog" class="hidden"><div id="dlg-portrait"></div><div class="dlg-body"><div id="dlg-name"></div><div id="dlg-text"></div><div id="dlg-next" class="hidden">▼</div><div id="dlg-choices"></div></div></div>
+
+<!-- MENU -->
+<div id="menu" class="layer modal hidden"><div class="card"><button id="menu-close">✕</button>
+  <div class="tabs"><button class="tab" data-t="inv">Inventário</button><button class="tab" data-t="chr">Personagem</button><button class="tab" data-t="qst">Missões</button></div>
+  <div id="menu-body"></div></div></div>
+
+<!-- LOJA -->
+<div id="shop" class="layer modal hidden"><div class="card"><button id="shop-close">✕</button><h2>Mercador Torin</h2><div id="shop-body"></div></div></div>
+
+<!-- TOQUE -->
+<div id="touch" class="hidden"><div id="joy"><div id="joy-knob"></div></div>
+  <button class="tb" data-a="attack">⚔</button><button class="tb" data-a="dash">➤</button><button class="tb" data-a="use">E</button><button class="tb" data-a="pot">♥</button>
+  <button class="tb" data-a="s1">✧</button><button class="tb" data-a="s2">❂</button><button class="tb" data-a="s3">⬡</button><button class="tb" data-a="s4">ϟ</button></div>
+
+<!-- PAUSA -->
+<div id="pause" class="layer hidden"><div id="pause-main"><h2>PAUSA</h2>
+  <button class="btn big" data-a="resume">Continuar</button><button class="btn" data-a="save">💾 Salvar jogo</button><button class="btn" data-a="opts">Opções</button><button class="btn" data-a="ctrls">Controles</button><button class="btn ghost" data-a="title">Salvar e voltar ao título</button></div></div>
+
+<div id="opts" class="layer modal hidden" style="z-index:95"><div class="card"><button class="close-x">✕</button><h2>Opções</h2><div id="opts-body"></div></div></div>
+
+<div id="ctrls" class="layer modal hidden" style="z-index:95"><div class="card"><button class="close-x">✕</button><h2>Controles</h2>
+  <p class="muted" style="margin:0 0 8px">Clique em uma ação e aperte a tecla desejada. Esc cancela. Se a tecla já for de outra ação, as duas trocam.</p>
+  <div id="kedit"></div></div></div>
+
+<div id="credits" class="layer modal hidden" style="z-index:95"><div class="card"><button class="close-x">✕</button><h2>Créditos</h2>
+  <p>Criado por <b>Old Now Games</b></p>
+</div></div>
+
+<!-- MORTE / FINAL -->
+<div id="death" class="layer hidden"><h2>Você caiu</h2><p>O Éter ainda o chama. Levante-se, Guardião.</p><button id="death-btn" class="btn big">Renascer no Altar</button></div>
+<div id="ending" class="layer hidden"><h2>O Éter Flui Livre</h2><p>O Guardião foi libertado e Aetheria despertou.</p><div id="end-stats"></div>
+  <div class="row"><button id="end-continue" class="btn big">Continuar explorando</button><button id="end-title" class="btn ghost big">Menu principal</button></div></div>
+<div id="fade"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
